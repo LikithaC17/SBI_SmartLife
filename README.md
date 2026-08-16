@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SBI SmartLife — Agentic AI Financial Engagement Companion
 ### GFF 2026 Hackathon Prototype MVP (Digital Engagement Pillar)
 
@@ -71,3 +72,6 @@ npm run dev
 5. **AI Financial Coach:** Go to **Financial Coach** page. Ask "Am I financially healthy?" or "How do I save ₹5,000 this month?". Observe the **Agent Workflow Visualizer** show the step-by-step collaboration tree of the Orchestrator, Coach, and Spending agents.
 6. **Life Event Simulation:** Go to **Life Events**. Trigger "Salary Increase (+₹8,000)". Review how the Life Event Agent recalculates the budget, updates her income, triggers a notification, and logs the execution.
 7. **Printable Statements:** Go to **Reports** and click **Print Statement** to output a formatted PDF report.
+=======
+# SBI_SmartLife
+>>>>>>> bfa3327672cf7059461a93dad2d1b91c4da13679

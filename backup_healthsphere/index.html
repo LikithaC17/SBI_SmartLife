@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthSphere AI - Your AI-Powered Health Companion</title>
+  <meta name="description" content="An all-in-one intelligent healthcare platform combining wearable tech, AI predictions, telemedicine, and patient monitoring.">
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  
+  <!-- Backdrop Gradients -->
+  <div class="blobblob-container">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#" class="logo" id="nav-logo-btn">
+        <div class="logo-pulse"></div>
+        <span class="logo-text">HealthSphere <span class="accent-text">AI</span></span>
+      </a>
+      
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#" class="nav-link active" data-view="landing"><i data-lucide="home"></i> <span>Home</span></a></li>
+          <li><a href="#" class="nav-link" data-view="patient"><i data-lucide="user"></i> <span>Patient Portal</span></a></li>
+          <li><a href="#" class="nav-link" data-view="doctor"><i data-lucide="activity"></i> <span>Doctor Portal</span></a></li>
+          <li><a href="#" class="nav-link" data-view="admin"><i data-lucide="shield-check"></i> <span>Admin Panel</span></a></li>
+          <li><a href="#" class="nav-link" data-view="mobile"><i data-lucide="smartphone"></i> <span>Mobile App</span></a></li>
+          <li><a href="#" class="nav-link" data-view="architecture"><i data-lucide="database"></i> <span>Architecture</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+          <i data-lucide="moon" class="theme-icon-dark"></i>
+          <i data-lucide="sun" class="theme-icon-light"></i>
+        </button>
+        <button class="btn btn-primary nav-cta" id="quick-patient-btn">Launch App</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="main-content">
+    
+    <!-- ========================================== -->
+    <!-- VIEW 1: LANDING PAGE -->
+    <!-- ========================================== -->
+    <section id="view-landing" class="view-section active">
+      <div class="hero-section">
+        <div class="hero-badge"><i data-lucide="sparkles"></i> Next-Gen Health Technology</div>
+        <h1 class="hero-title">Intelligent Healthcare,<br><span class="gradient-text">Reimagined by AI.</span></h1>
+        <p class="hero-subtitle">HealthSphere AI aggregates wearable telemetry, leverages predictive diagnostics, and connects you instantly with clinical caretakers. The future of personalized wellness is here.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="switchView('patient')">Enter Patient Portal</button>
+          <button class="btn btn-secondary btn-lg" onclick="switchView('mobile')">Simulate Mobile Apps</button>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="hero-stat-card">
+            <h3>99.4%</h3>
+            <p>AI Diagnostics Accuracy</p>
+          </div>
+          <div class="hero-stat-card">
+            <h3>5M+</h3>
+            <p>Vitals Telemetry Data Points</p>
+          </div>
+          <div class="hero-stat-card">
+            <h3>&lt; 2 min</h3>
+            <p>Emergency Response Dispatch</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Section -->
+      <div class="landing-features">
+        <h2 class="section-title">An All-in-One Health Ecosystem</h2>
+        <p class="section-subtitle">Empowering patients, doctors, and admins with synchronized intelligent diagnostics tools.</p>
+        
+        <div class="features-grid">
+          <div class="feature-card" onclick="switchView('patient')">
+            <div class="feature-icon"><i data-lucide="pulse"></i></div>
+            <h3>Wearable Integration</h3>
+            <p>Continuous bi-directional streaming from Apple Watch, Oura, Garmin, Fitbit, and WHOOP.</p>
+            <span class="learn-more">Explore Portal <i data-lucide="arrow-right"></i></span>
+          </div>
+
+          <div class="feature-card" onclick="switchView('patient')">
+            <div class="feature-icon"><i data-lucide="brain"></i></div>
+            <h3>AI Disease Prediction</h3>
+            <p>Analyzes long-term cardiovascular and glycemic metrics to assess early chronic disease liabilities.</p>
+            <span class="learn-more">See AI Predictions <i data-lucide="arrow-right"></i></span>
+          </div>
+
+          <div class="feature-card" onclick="switchView('mobile')">
+            <div class="feature-icon"><i data-lucide="phone-call"></i></div>
+            <h3>Telemedicine Consultation</h3>
+            <p>Immediate digital triaging, video appointments, and secure file sharing with certified clinicians.</p>
+            <span class="learn-more">Launch Video Consultation <i data-lucide="arrow-right"></i></span>
+          </div>
+
+          <div class="feature-card" onclick="switchView('mobile')">
+            <div class="feature-icon-alert"><i data-lucide="alert-triangle"></i></div>
+            <h3>TeleAlarm (SOS) Dispatch</h3>
+            <p>One-touch cellular emergency broadcasts with instant GPS sharing, medical ID transfer, and EMS notifications.</p>
+            <span class="learn-more">Test Mobile SOS <i data-lucide="arrow-right"></i></span>
+          </div>
+
+          <div class="feature-card" onclick="switchView('mobile')">
+            <div class="feature-icon"><i data-lucide="calendar"></i></div>
+            <h3>Medicine & Pill Tracker</h3>
+            <p>Computer vision prescription scanning and scheduled smart doses tracking with local push simulations.</p>
+            <span class="learn-more">Open Medicine Log <i data-lucide="arrow-right"></i></span>
+          </div>
+
+          <div class="feature-card" onclick="switchView('architecture')">
+            <div class="feature-icon"><i data-lucide="lock"></i></div>
+            <h3>HIPAA-Grade Security</h3>
+            <p>Zero-knowledge end-to-end encryption, role-based controls, and biometric validation templates.</p>
+            <span class="learn-more">Review Architecture <i data-lucide="arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: PATIENT PORTAL -->
+    <!-- ========================================== -->
+    <section id="view-patient" class="view-section">
+      <div class="dashboard-header-bar">
+        <div>
+          <span class="dashboard-breadcrumbs">Portal / Patient Dashboard</span>
+          <h2 class="dashboard-title">Welcome back, Alexander</h2>
+        </div>
+        <div class="dashboard-actions">
+          <div class="device-status-badge connected">
+            <span class="pulse-dot"></span>
+            <span id="wearable-sync-text">Apple Watch synced (Just now)</span>
+          </div>
+          <button class="btn btn-secondary btn-icon" id="sync-vitals-btn" title="Sync Wearable Data">
+            <i data-lucide="rotate-cw"></i> Sync Vitals
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- CARD 1: MyFitnessPal-Style Calorie & Energy Balance -->
+        <div class="card glass-card span-double color-blue-glow">
+          <div class="card-header">
+            <h3>Energy & Calorie Balance</h3>
+            <span class="badge badge-blue">MyFitnessPal Sync</span>
+          </div>
+          <div class="calorie-balance-layout">
+            <div class="calorie-main-circle">
+              <div class="calorie-ring-val">
+                <span class="calorie-rem-num" id="calorie-remaining">1,588</span>
+                <span class="calorie-rem-lbl">kcal Remaining</span>
+              </div>
+            </div>
+            <div class="calorie-math">
+              <div class="math-item">
+                <span class="math-num" id="calorie-goal">2,000</span>
+                <span class="math-lbl">Base Goal</span>
+              </div>
+              <div class="math-sign">-</div>
+              <div class="math-item">
+                <span class="math-num text-orange" id="calorie-food">824</span>
+                <span class="math-lbl">Food Consumed</span>
+              </div>
+              <div class="math-sign">+</div>
+              <div class="math-item">
+                <span class="math-num text-green" id="calorie-exercise">412</span>
+                <span class="math-lbl">Active Burn</span>
+              </div>
+            </div>
+            <div class="macro-breakdown">
+              <div class="macro-item">
+                <span class="macro-title">Carbs <span class="macro-detail" id="macro-carbs-val">102g / 250g</span></span>
+                <div class="progress-bar-container"><div class="progress-bar-fill bg-orange" id="macro-carbs-bar" style="width: 41%;"></div></div>
+              </div>
+              <div class="macro-item">
+                <span class="macro-title">Protein <span class="macro-detail" id="macro-protein-val">58g / 130g</span></span>
+                <div class="progress-bar-container"><div class="progress-bar-fill bg-green" id="macro-protein-bar" style="width: 45%;"></div></div>
+              </div>
+              <div class="macro-item">
+                <span class="macro-title">Fat <span class="macro-detail" id="macro-fat-val">24g / 65g</span></span>
+                <div class="progress-bar-container"><div class="progress-bar-fill bg-purple" id="macro-fat-bar" style="width: 37%;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer-actions">
+            <button class="btn btn-primary btn-sm" id="btn-open-food-modal"><i data-lucide="plus"></i> Track Food</button>
+            <button class="btn btn-secondary btn-sm" id="btn-open-workout-modal"><i data-lucide="plus"></i> Track Workout</button>
+          </div>
+        </div>
+
+        <!-- CARD 2: ❤️ Heart Rate Vital Card -->
+        <div class="card glass-card vital-card" onclick="alert('Live ECG and Heart rate details are automatically synchronized from your wearable sensor.')">
+          <div class="vital-header">
+            <span class="vital-title">Heart Rate</span>
+            <i data-lucide="heart" class="vital-icon heart-pulse-animation text-red"></i>
+          </div>
+          <div class="vital-value">
+            <span class="value-num" id="vital-heart-rate">72</span>
+            <span class="value-unit">BPM</span>
+          </div>
+          <div class="vital-footer">
+            <span class="vital-trend text-green"><i data-lucide="arrow-down-right"></i> normal</span>
+            <span class="vital-range">Resting: 60-80</span>
+          </div>
+        </div>
+
+        <!-- CARD 3: 👣 Steps Tracker -->
+        <div class="card glass-card vital-card">
+          <div class="vital-header">
+            <span class="vital-title">Steps & Walk</span>
+            <i data-lucide="footprints" class="vital-icon text-green"></i>
+          </div>
+          <div class="vital-value">
+            <span class="value-num" id="vital-steps">8,429</span>
+            <span class="value-unit">/ 10k goal</span>
+          </div>
+          <div class="vital-footer">
+            <div class="progress-bar-container"><div class="progress-bar-fill bg-green" id="activity-steps-bar" style="width: 84%;"></div></div>
+            <span class="vital-range" id="activity-distance">5.9 km covered</span>
+          </div>
+        </div>
+
+        <!-- CARD 4: 🔥 Calories Burned -->
+        <div class="card glass-card vital-card">
+          <div class="vital-header">
+            <span class="vital-title">Calories Burned</span>
+            <i data-lucide="flame" class="vital-icon text-orange"></i>
+          </div>
+          <div class="vital-value">
+            <span class="value-num" id="vital-calories-burned">412</span>
+            <span class="value-unit">kcal</span>
+          </div>
+          <div class="vital-footer">
+            <span class="vital-trend text-orange">Active Met</span>
+            <span class="vital-range">Daily Target: 500 kcal</span>
+          </div>
+        </div>
+
+        <!-- CARD 5: 💧 Water Intake (Interactive) -->
+        <div class="card glass-card vital-card color-blue-glow">
+          <div class="vital-header">
+            <span class="vital-title">Water Intake</span>
+            <i data-lucide="droplet" class="vital-icon text-cyan"></i>
+          </div>
+          <div class="vital-value">
+            <span class="value-num" id="vital-water">1,200</span>
+            <span class="value-unit">mL</span>
+          </div>
+          <div class="water-interactive-box">
+            <div class="water-glass-bar">
+              <div class="water-fill-level" id="water-fill" style="height: 48%;"></div>
+            </div>
+            <div class="water-controls">
+              <button class="btn btn-secondary btn-icon-sm" onclick="addWaterVolume(250)" title="Add Cup">+250ml</button>
+              <button class="btn btn-secondary btn-icon-sm" onclick="addWaterVolume(500)" title="Add Bottle">+500ml</button>
+              <button class="btn-reset-water" onclick="resetWaterVolume()"><i data-lucide="refresh-cw"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 6: 😴 Sleep Score -->
+        <div class="card glass-card vital-card">
+          <div class="vital-header">
+            <span class="vital-title">Sleep Score</span>
+            <i data-lucide="moon" class="vital-icon text-purple"></i>
+          </div>
+          <div class="vital-value">
+            <span class="value-num">88</span>
+            <span class="value-unit">/100</span>
+          </div>
+          <div class="vital-footer">
+            <span class="vital-trend text-purple">Excellent</span>
+            <span class="vital-range" id="sleep-time">7h 45m (Deep: 2h 15m)</span>
+          </div>
+        </div>
+
+        <!-- CARD 7: 😊 Mood Tracker -->
+        <div class="card glass-card vital-card">
+          <div class="vital-header">
+            <span class="vital-title">Mood Index</span>
+            <i data-lucide="smile" class="vital-icon text-yellow"></i>
+          </div>
+          <div class="vital-value">
+            <span class="value-num" id="dashboard-mood-label">Calm</span>
+            <span class="value-unit">Stable</span>
+          </div>
+          <div class="mood-quick-select">
+            <button class="mood-face-btn" onclick="logDashboardMood('Happy')">😊</button>
+            <button class="mood-face-btn" onclick="logDashboardMood('Calm')">😌</button>
+            <button class="mood-face-btn" onclick="logDashboardMood('Anxious')">😰</button>
+            <button class="mood-face-btn" onclick="logDashboardMood('Fatigued')">🥱</button>
+          </div>
+        </div>
+
+        <!-- CARD 8: 🧠 Stress Level & Box Breathing -->
+        <div class="card glass-card vital-card">
+          <div class="vital-header">
+            <span class="vital-title">HRV Stress</span>
+            <i data-lucide="brain" class="vital-icon text-cyan"></i>
+          </div>
+          <div class="vital-value">
+            <span class="value-num">35</span>
+            <span class="value-unit">Low Stress</span>
+          </div>
+          <div class="vital-footer">
+            <button class="btn btn-secondary btn-sm full-width" id="btn-open-breathe"><i data-lucide="wind"></i> Start Box Breath</button>
+          </div>
+        </div>
+
+        <!-- CARD 9: 🥗 Nutrition Score -->
+        <div class="card glass-card vital-card">
+          <div class="vital-header">
+            <span class="vital-title">Nutrition Grade</span>
+            <i data-lucide="apple" class="vital-icon text-green"></i>
+          </div>
+          <div class="vital-value">
+            <span class="value-num">A-</span>
+            <span class="value-unit">Optimal</span>
+          </div>
+          <div class="vital-footer">
+            <span class="vital-range">Sodium: 1.2g • Sugar: 18g</span>
+            <span class="ai-nutr-tip">Swap snacks for raw almonds</span>
+          </div>
+        </div>
+
+        <!-- CARD 10: 💊 Medication Status -->
+        <div class="card glass-card vital-card">
+          <div class="vital-header">
+            <span class="vital-title">Medication</span>
+            <i data-lucide="pill" class="vital-icon text-red"></i>
+          </div>
+          <div class="vital-value">
+            <span class="value-num" id="med-taken-count">2/3</span>
+            <span class="value-unit">taken today</span>
+          </div>
+          <div class="med-reminder-checklist" id="dashboard-meds-list">
+            <label class="med-check-item"><input type="checkbox" checked onchange="toggleMedication(this)"> Albuterol Inhaler</label>
+            <label class="med-check-item"><input type="checkbox" checked onchange="toggleMedication(this)"> Multivitamin</label>
+            <label class="med-check-item"><input type="checkbox" onchange="toggleMedication(this)"> Metformin 500mg</label>
+          </div>
+        </div>
+
+        <!-- CARD 11: 📈 AI Health Score & Disease Risks -->
+        <div class="card glass-card span-double color-purple-glow">
+          <div class="card-header">
+            <h3>Health Score & AI Disease Risk Predictions</h3>
+            <div class="risk-mode-selectors">
+              <button class="chart-tab active" id="btn-show-wellness">Wellness Index</button>
+              <button class="chart-tab" id="btn-show-prediction">Disease Prediction Risks</button>
+            </div>
+          </div>
+          
+          <div class="wellness-risk-container">
+            <!-- Wellness mode content -->
+            <div class="wellness-container" id="wellness-mode-content">
+              <div class="circular-progress-wrapper">
+                <svg viewBox="0 0 100 100" class="circular-progress-svg">
+                  <circle cx="50" cy="50" r="40" class="circle-bg"></circle>
+                  <circle cx="50" cy="50" r="40" class="circle-fg" id="wellness-score-circle" style="stroke-dasharray: 251.2; stroke-dashoffset: 20.1;"></circle>
+                </svg>
+                <div class="progress-val">
+                  <span class="val-num" id="wellness-score-val">92</span>
+                  <span class="val-lbl">Optimal</span>
+                </div>
+              </div>
+              
+              <div class="wellness-details">
+                <div class="wellness-insight">
+                  <i data-lucide="sparkles" class="insight-icon"></i>
+                  <div>
+                    <p class="insight-title">AI Engine Wellness Tip</p>
+                    <p class="insight-desc" id="dynamic-insight">Your sleep analysis suggests a 12% deep sleep increase last night. However, hydration indices are lower than average. Drink 600ml of water before your training session.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disease prediction mode content -->
+            <div class="disease-risk-details hidden" id="prediction-mode-content">
+              <div class="xai-header">
+                <span class="xai-badge"><i data-lucide="alert-circle"></i> Clinical Risk Probabilities (Encourage Doctor consultation for diagnosis)</span>
+                <button class="btn btn-secondary btn-xs" id="xai-toggle"><i data-lucide="info"></i> Explain AI Decisions</button>
+              </div>
+              <div class="risk-bar-grid">
+                <div class="risk-bar-item">
+                  <div class="risk-label-row">
+                    <span>Diabetes Mellitus (SVM Predictor)</span>
+                    <span class="text-green">12% (Low Risk)</span>
+                  </div>
+                  <div class="risk-bar-bg"><div class="risk-bar-fill bg-green" style="width: 12%;"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-label-row">
+                    <span>Hypertension Risk Model</span>
+                    <span class="text-green">22% (Low Risk)</span>
+                  </div>
+                  <div class="risk-bar-bg"><div class="risk-bar-fill bg-green" style="width: 22%;"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-label-row">
+                    <span>Cardio Arrythmia (XGBoost)</span>
+                    <span class="text-green">14% (Low Risk)</span>
+                  </div>
+                  <div class="risk-bar-bg"><div class="risk-bar-fill bg-green" style="width: 14%;"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-label-row">
+                    <span>Asthma / Respiratory Liability</span>
+                    <span class="text-orange">48% (Moderate Alert)</span>
+                  </div>
+                  <div class="risk-bar-bg"><div class="risk-bar-fill bg-orange" style="width: 48%;"></div></div>
+                </div>
+              </div>
+              <div class="xai-expansion-box hidden" id="xai-info-box">
+                <p><strong>Explainable Features Impacting Models:</strong></p>
+                <ul>
+                  <li><strong>Cardio / Asthma Model:</strong> Heavily weighted on daily humidity indices and your resting heart rate variance of 58ms.</li>
+                  <li><strong>Diabetes Model:</strong> Weighted on fasting glucose measurements (95 mg/dL avg) and fiber intake levels (22g avg).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 12: 🏆 Goals Checklist & Social Challenges -->
+        <div class="card glass-card span-double">
+          <div class="card-header">
+            <h3>Daily Goals & Social Challenges</h3>
+            <span class="badge badge-purple"><i data-lucide="trophy"></i> Rewards & Leaderboards</span>
+          </div>
+          <div class="goals-challenges-grid">
+            <div class="goals-checklist-panel">
+              <span class="sub-label">Today's Goals Checklist</span>
+              <ul class="goals-todo-list">
+                <li><label><input type="checkbox" checked onchange="updateGoalsStatus()"> Log breakfast & lunch</label></li>
+                <li><label><input type="checkbox" checked onchange="updateGoalsStatus()"> Drink 2.0 liters of water</label></li>
+                <li><label><input type="checkbox" checked onchange="updateGoalsStatus()"> Hit 8,000 steps</label></li>
+                <li><label><input type="checkbox" onchange="updateGoalsStatus()"> Log a 30-min exercise workout</label></li>
+              </ul>
+              <div class="goals-achieved-bar">
+                <span>Completed: <strong id="goals-completed-text">3/4</strong></span>
+                <div class="progress-bar-container"><div class="progress-bar-fill bg-purple" id="goals-percentage-bar" style="width: 75%;"></div></div>
+              </div>
+            </div>
+
+            <div class="social-challenges-panel">
+              <span class="sub-label">Walking Challenge Leaderboard</span>
+              <ul class="leaderboard-list">
+                <li class="leaderboard-item first">
+                  <span class="rank">🥇 1</span>
+                  <span class="name">Sarah Jenkins</span>
+                  <span class="steps">11,240 steps</span>
+                </li>
+                <li class="leaderboard-item user-rank">
+                  <span class="rank">🥈 2</span>
+                  <span class="name">You (Alexander)</span>
+                  <span class="steps">8,429 steps</span>
+                </li>
+                <li class="leaderboard-item">
+                  <span class="rank">🥉 3</span>
+                  <span class="name">Dr. Croft</span>
+                  <span class="steps">6,120 steps</span>
+                </li>
+              </ul>
+              <div class="badge-showcase">
+                <div class="earned-badge" title="Logged water 7 days straight"><i data-lucide="droplet"></i> Hydrator</div>
+                <div class="earned-badge" title="Completed step goal"><i data-lucide="footprints"></i> Hiker</div>
+                <div class="earned-badge locked" title="Unlock by getting A+ nutrition"><i data-lucide="lock"></i> Clean Eater</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 13: Animated Live ECG Canvas Card -->
+        <div class="card glass-card span-double">
+          <div class="card-header">
+            <h3>Live ECG Waveform</h3>
+            <div class="ecg-status-indicators">
+              <span class="ecg-lead">Lead II</span>
+              <span class="ecg-status"><span class="pulse-dot"></span> Live Telemetry</span>
+            </div>
+          </div>
+          <div class="ecg-canvas-container">
+            <canvas id="ecg-canvas" height="120"></canvas>
+          </div>
+        </div>
+
+        <!-- CARD 14: Activity & Vitals History Chart -->
+        <div class="card glass-card span-double">
+          <div class="card-header">
+            <h3>Activity & Vitals History</h3>
+            <div class="chart-options">
+              <button class="chart-tab active" id="chart-btn-weekly">Weekly</button>
+              <button class="chart-tab" id="chart-btn-monthly">Monthly</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="weekly-vitals-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- CARD 15: Digital Medical ID & Cloud Records -->
+        <div class="card glass-card span-double">
+          <div class="card-header">
+            <h3>Digital Medical ID & Cloud Records</h3>
+            <i data-lucide="folder-open" class="text-blue"></i>
+          </div>
+          <div class="medical-id-layout">
+            <div class="medical-id-card">
+              <div class="qr-container">
+                <!-- Inline SVG QR Mockup -->
+                <svg width="100" height="100" class="qr-svg" viewBox="0 0 29 29">
+                  <path d="M0 0h7v7H0zm2 2v3h3V2zm0 18h7v7H0zm2 2v3h3v-3zm18-20h7v7h-7zm2 2v3h3V2zm-9 0h1v1h-1zm2 1h1v1h-1zm-2 2h1v1h-1zm4 1h1v1h-1zm-3 2h1v2h-1zm2 0h1v1h-1zm-1 3h1v1h-1zm3-3h1v1h-1zm2 2h1v1h-1zm-2 2h1v1h-1zm3-1h1v2h-1zm-7 1h1v1h-1zm-2 2h2v1h-2zm4 0h1v1h-1zm-3 2h2v1h-2zm3 0h2v1h-2z" fill="var(--text-color)"/>
+                </svg>
+                <span class="qr-label">Emergency QR Scan</span>
+              </div>
+              <div class="id-details">
+                <p><strong>Name:</strong> Alexander Vance</p>
+                <p><strong>Blood Group:</strong> O Positive (O+)</p>
+                <p><strong>Allergies:</strong> Penicillin, Shellfish</p>
+                <p><strong>Conditions:</strong> Mild Asthma</p>
+                <p><strong>Emergency Contacts:</strong> Elena Vance (+1 555-0199)</p>
+              </div>
+            </div>
+            
+            <div class="recent-documents">
+              <span class="sub-label">Recent Electronic Records</span>
+              <ul class="doc-list">
+                <li>
+                  <div class="doc-info">
+                    <i data-lucide="file-text" class="doc-icon"></i>
+                    <div>
+                      <span class="doc-name">Complete Blood Panel.pdf</span>
+                      <span class="doc-meta">Clinique Labs • Jul 24, 2026</span>
+                    </div>
+                  </div>
+                  <a href="#" class="doc-download" title="Download Report"><i data-lucide="download"></i></a>
+                </li>
+                <li>
+                  <div class="doc-info">
+                    <i data-lucide="file-text" class="doc-icon"></i>
+                    <div>
+                      <span class="doc-name">Chest X-Ray Diagnostics.pdf</span>
+                      <span class="doc-meta">St. Jude Medical • Jun 12, 2026</span>
+                    </div>
+                  </div>
+                  <a href="#" class="doc-download" title="Download Report"><i data-lucide="download"></i></a>
+                </li>
+              </ul>
+              <button class="btn btn-secondary btn-sm full-width mt-1"><i data-lucide="upload-cloud"></i> Upload Lab Report</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: DOCTOR PORTAL -->
+    <!-- ========================================== -->
+    <section id="view-doctor" class="view-section">
+      <div class="dashboard-header-bar">
+        <div>
+          <span class="dashboard-breadcrumbs">Portal / Doctor Console</span>
+          <h2 class="dashboard-title">Clinical Care Hub</h2>
+        </div>
+        <div class="doctor-badge">
+          <i data-lucide="heart-handshake" class="text-blue"></i>
+          <span>Dr. Raymond Croft (Cardiology)</span>
+        </div>
+      </div>
+
+      <div class="doctor-console-layout">
+        <!-- Active Patient Queue -->
+        <div class="card glass-card patient-sidebar">
+          <div class="sidebar-title">
+            <h3>Active Patient Queue</h3>
+            <span class="badge badge-blue">3 Active</span>
+          </div>
+          <div class="patient-list">
+            <div class="patient-item active" data-patient-id="alexander">
+              <div class="patient-avatar text-avatar bg-purple-glow">AV</div>
+              <div class="patient-meta">
+                <span class="patient-name">Alexander Vance</span>
+                <span class="patient-desc">Age: 28 • Male • Asthma</span>
+              </div>
+              <span class="status-marker bg-green"></span>
+            </div>
+            
+            <div class="patient-item" data-patient-id="sarah">
+              <div class="patient-avatar text-avatar bg-blue-glow">SJ</div>
+              <div class="patient-meta">
+                <span class="patient-name">Sarah Jenkins</span>
+                <span class="patient-desc">Age: 54 • Female • Diabetes II</span>
+              </div>
+              <span class="status-marker bg-orange"></span>
+            </div>
+
+            <div class="patient-item" data-patient-id="john">
+              <div class="patient-avatar text-avatar bg-red-glow">JD</div>
+              <div class="patient-meta">
+                <span class="patient-name">John Doe</span>
+                <span class="patient-desc">Age: 62 • Male • Hypertension</span>
+              </div>
+              <span class="status-marker bg-red"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Workbench -->
+        <div class="doctor-workbench">
+          <!-- Live Wearable Stream & AI Predictions -->
+          <div class="card glass-card workbench-top">
+            <div class="card-header">
+              <h3>Live Wearable Diagnostics: <span id="current-patient-label" class="gradient-text">Alexander Vance</span></h3>
+              <span class="badge badge-green"><span class="pulse-dot"></span> Live Sync Enabled</span>
+            </div>
+            
+            <div class="doctor-telemetry-row">
+              <div class="doc-telemetry-item">
+                <span class="telemetry-label">Heart Rate (Wearable)</span>
+                <span class="telemetry-value"><span id="doc-patient-hr">72</span> <span class="telemetry-unit">BPM</span></span>
+              </div>
+              <div class="doc-telemetry-item">
+                <span class="telemetry-label">Blood Oxygen (SpO2)</span>
+                <span class="telemetry-value"><span id="doc-patient-spo2">98</span> <span class="telemetry-unit">%</span></span>
+              </div>
+              <div class="doc-telemetry-item">
+                <span class="telemetry-label">Sleep Latency</span>
+                <span class="telemetry-value">14 <span class="telemetry-unit">Min</span></span>
+              </div>
+              <div class="doc-telemetry-item">
+                <span class="telemetry-label">Stress Level</span>
+                <span class="telemetry-value text-orange">Moderate</span>
+              </div>
+            </div>
+
+            <div class="ai-risk-panel mt-2">
+              <span class="sub-label">Neural Engine Predictive Risk Model</span>
+              <div class="risk-bar-grid">
+                <div class="risk-bar-item">
+                  <div class="risk-label-row">
+                    <span>Cardio Arrythmia Liability</span>
+                    <span id="risk-val-cardio">14% (Low Risk)</span>
+                  </div>
+                  <div class="risk-bar-bg"><div class="risk-bar-fill bg-green" id="risk-bar-cardio" style="width: 14%;"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-label-row">
+                    <span>Glycemic Deterioration Indicator</span>
+                    <span id="risk-val-glycemic">8% (Optimal)</span>
+                  </div>
+                  <div class="risk-bar-bg"><div class="risk-bar-fill bg-green" id="risk-bar-glycemic" style="width: 8%;"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-label-row">
+                    <span>Respiratory Inconsistency (Asthma Risk)</span>
+                    <span id="risk-val-respiratory">48% (Moderate Alert)</span>
+                  </div>
+                  <div class="risk-bar-bg"><div class="risk-bar-fill bg-orange" id="risk-bar-respiratory" style="width: 48%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video consultation screen & Prescription widget -->
+          <div class="workbench-bottom-grid">
+            <!-- Simulated Video Call -->
+            <div class="card glass-card teleconsultation-simulator">
+              <div class="card-header">
+                <h3>Video Consultation Chamber</h3>
+                <span class="badge badge-red call-status-badge inactive" id="consultation-status">Offline</span>
+              </div>
+              
+              <div class="video-window" id="video-chamber-screen">
+                <div class="video-overlay-no-call">
+                  <i data-lucide="video" class="huge-icon text-muted"></i>
+                  <p>Start a secure consultation call with the patient.</p>
+                  <button class="btn btn-primary mt-1" id="start-consult-btn"><i data-lucide="video"></i> Connect Patient</button>
+                </div>
+                
+                <div class="video-active-stream hidden" id="video-chamber-stream">
+                  <div class="patient-main-view">
+                    <!-- Simulated avatar animation for patient -->
+                    <div class="patient-video-placeholder">
+                      <div class="pulse-dot huge"></div>
+                      <span id="patient-video-name">Alexander Vance (Connected)</span>
+                    </div>
+                  </div>
+                  <div class="doctor-self-view">
+                    <!-- Doc selfie cam simulator -->
+                    <div class="doc-video-placeholder">Self View</div>
+                  </div>
+                  <div class="video-controls">
+                    <button class="btn btn-icon btn-round" id="mic-toggle" title="Mute Mic"><i data-lucide="mic"></i></button>
+                    <button class="btn btn-icon btn-round btn-red" id="hangup-btn" title="End Call"><i data-lucide="phone-off"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Digital Prescription form -->
+            <div class="card glass-card">
+              <div class="card-header">
+                <h3>E-Prescription & Clinic Notes</h3>
+                <i data-lucide="file-digit" class="text-blue"></i>
+              </div>
+              <form class="prescription-form" id="prescription-form" onsubmit="handlePrescriptionSubmit(event)">
+                <div class="form-group">
+                  <label for="rx-med">Medication Name</label>
+                  <input type="text" id="rx-med" class="form-input" placeholder="e.g. Albuterol Inhaler" required>
+                </div>
+                <div class="form-group-row">
+                  <div class="form-group">
+                    <label for="rx-dosage">Dosage</label>
+                    <input type="text" id="rx-dosage" class="form-input" placeholder="e.g. 90 mcg" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="rx-freq">Frequency</label>
+                    <input type="text" id="rx-freq" class="form-input" placeholder="e.g. 2 puffs every 4h" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="rx-notes">Clinical Guidance / Remarks</label>
+                  <textarea id="rx-notes" class="form-textarea" rows="2" placeholder="Take as needed during respiratory shortness. Sync wearable steps daily."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary full-width mt-1"><i data-lucide="send"></i> Dispatch Prescription</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: ADMIN PANEL -->
+    <!-- ========================================== -->
+    <section id="view-admin" class="view-section">
+      <div class="dashboard-header-bar">
+        <div>
+          <span class="dashboard-breadcrumbs">System / Admin Console</span>
+          <h2 class="dashboard-title">Platform Operations Dashboard</h2>
+        </div>
+        <span class="badge badge-purple">Security Level: root_admin</span>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Real-Time Database & Server Performance -->
+        <div class="card glass-card">
+          <div class="card-header">
+            <h3>Infrastructure Latency</h3>
+            <i data-lucide="activity" class="text-cyan"></i>
+          </div>
+          <div class="admin-performance">
+            <div class="stat-performance-item">
+              <span class="perf-title">API Response (REST)</span>
+              <span class="perf-value text-green">18 ms</span>
+            </div>
+            <div class="stat-performance-item">
+              <span class="perf-title">AI Inference Latency</span>
+              <span class="perf-value text-green">140 ms</span>
+            </div>
+            <div class="stat-performance-item">
+              <span class="perf-title">Database Sync Speed</span>
+              <span class="perf-value text-green">4 ms</span>
+            </div>
+            <div class="stat-performance-item">
+              <span class="perf-title">Active Websockets</span>
+              <span class="perf-value" id="admin-sockets-count">1,842</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DB Metrics Firestore & AWS -->
+        <div class="card glass-card">
+          <div class="card-header">
+            <h3>Cloud Store Volumes</h3>
+            <i data-lucide="database" class="text-blue"></i>
+          </div>
+          <div class="admin-performance">
+            <div class="stat-performance-item">
+              <span class="perf-title">User Accounts</span>
+              <span class="perf-value">124,892</span>
+            </div>
+            <div class="stat-performance-item">
+              <span class="perf-title">S3 Medical Documents</span>
+              <span class="perf-value">1.4 TB</span>
+            </div>
+            <div class="stat-performance-item">
+              <span class="perf-title">MongoDB Vitals Records</span>
+              <span class="perf-value">4.2 Billion</span>
+            </div>
+            <div class="stat-performance-item">
+              <span class="perf-title">Active AI Node Instances</span>
+              <span class="perf-value text-purple">12 Running</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-time Sync Event Logger -->
+        <div class="card glass-card span-double">
+          <div class="card-header">
+            <h3>Cloud Sync & Serverless Logs</h3>
+            <button class="btn btn-secondary btn-sm" id="clear-admin-logs">Clear Logs</button>
+          </div>
+          <div class="syslog-container">
+            <div class="syslog-body" id="admin-syslog">
+              <div class="log-line"><span class="log-time">[20:34:34]</span> <span class="log-tag bg-blue">AUTH</span> JWT authentication validated for Raymond Croft (dr_croft).</div>
+              <div class="log-line"><span class="log-time">[20:34:36]</span> <span class="log-tag bg-purple">AI</span> Execution of disease risk inference engine. Duration: 142ms. Client: iOS.</div>
+              <div class="log-line"><span class="log-time">[20:34:39]</span> <span class="log-tag bg-green">DB</span> Synchronized wearable history array to MongoDB replica set.</div>
+              <div class="log-line"><span class="log-time">[20:34:40]</span> <span class="log-tag bg-orange">ALERT</span> TeleAlarm SOS payload listener initialized. Gateway status: READY.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Role Manager table -->
+        <div class="card glass-card span-double">
+          <div class="card-header">
+            <h3>Access Control List (MFA Status)</h3>
+            <i data-lucide="shield" class="text-purple"></i>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>User Identity</th>
+                  <th>Role Scope</th>
+                  <th>MFA Method</th>
+                  <th>Biometric ID</th>
+                  <th>Access Integrity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Dr. Raymond Croft</td>
+                  <td><span class="tbl-badge bg-blue">Doctor</span></td>
+                  <td>Google Authenticator</td>
+                  <td>FaceID Registered</td>
+                  <td><span class="text-green"><i data-lucide="check-circle" class="inline-icon"></i> Trusted</span></td>
+                </tr>
+                <tr>
+                  <td>Alexander Vance</td>
+                  <td><span class="tbl-badge bg-purple">Patient</span></td>
+                  <td>SMS OTP Verification</td>
+                  <td>TouchID Registered</td>
+                  <td><span class="text-green"><i data-lucide="check-circle" class="inline-icon"></i> Trusted</span></td>
+                </tr>
+                <tr>
+                  <td>Sarah Jenkins</td>
+                  <td><span class="tbl-badge bg-purple">Patient</span></td>
+                  <td>FIDO2 Hardware Key</td>
+                  <td>Not Registered</td>
+                  <td><span class="text-green"><i data-lucide="check-circle" class="inline-icon"></i> Trusted</span></td>
+                </tr>
+                <tr>
+                  <td>Admin Chief Executive</td>
+                  <td><span class="tbl-badge bg-red">Hospital Admin</span></td>
+                  <td>YubiKey + FaceID</td>
+                  <td>FaceID Registered</td>
+                  <td><span class="text-green"><i data-lucide="check-circle" class="inline-icon"></i> Trusted</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 5: MOBILE APP SIMULATOR -->
+    <!-- ========================================== -->
+    <section id="view-mobile" class="view-section">
+      <div class="dashboard-header-bar">
+        <div>
+          <span class="dashboard-breadcrumbs">Simulation / Multi-Platform UI</span>
+          <h2 class="dashboard-title">Interactive Smartphone Simulation</h2>
+        </div>
+        <p class="dashboard-subtitle">Simulate iOS & Android app interfaces with live interactive modules.</p>
+      </div>
+
+      <div class="mobile-simulation-container">
+        
+        <!-- ==================== iOS DEVICE FRAME ==================== -->
+        <div class="phone-wrapper ios-frame">
+          <div class="phone-top-island">
+            <div class="camera-lens"></div>
+            <div class="speaker-grill"></div>
+          </div>
+          <div class="phone-screen">
+            <!-- Phone Header Bar -->
+            <div class="phone-header">
+              <span class="phone-time">20:34</span>
+              <div class="phone-signals">
+                <i data-lucide="signal"></i>
+                <i data-lucide="wifi"></i>
+                <i data-lucide="battery"></i>
+              </div>
+            </div>
+
+            <!-- iOS Screen Content -->
+            <div class="phone-body" id="ios-body">
+              
+              <!-- Screen: Home -->
+              <div class="phone-tab-content active" id="ios-tab-home">
+                <div class="ios-app-hero">
+                  <span class="ios-welcome">HealthSphere AI</span>
+                  <div class="ios-wellness-score-radial">
+                    <span class="radial-score">92</span>
+                    <span class="radial-lbl">Wellness Score</span>
+                  </div>
+                </div>
+                
+                <div class="ios-grid">
+                  <div class="ios-vital-mini">
+                    <span class="lbl"><i data-lucide="heart" class="text-red"></i> Pulse</span>
+                    <span class="val" id="ios-hr-val">72 BPM</span>
+                  </div>
+                  <div class="ios-vital-mini">
+                    <span class="lbl"><i data-lucide="footprints" class="text-green"></i> Steps</span>
+                    <span class="val" id="ios-steps-val">8,429</span>
+                  </div>
+                  <div class="ios-vital-mini">
+                    <span class="lbl"><i data-lucide="droplet" class="text-blue"></i> Water</span>
+                    <span class="val" id="ios-water-val">1,200 mL</span>
+                  </div>
+                  <div class="ios-vital-mini">
+                    <span class="lbl"><i data-lucide="moon" class="text-purple"></i> Deep Sleep</span>
+                    <span class="val">2h 15m</span>
+                  </div>
+                </div>
+
+                <!-- MyFitnessPal Calorie Ring inside iOS Simulator -->
+                <div class="ios-cal-summary-card">
+                  <span class="title">Calorie Balance</span>
+                  <div class="cal-row">
+                    <div>
+                      <span class="num text-sm" id="ios-cal-rem">1,588</span>
+                      <span class="lbl">Rem kcal</span>
+                    </div>
+                    <div class="bar-divider"></div>
+                    <div>
+                      <span class="num text-sm text-orange" id="ios-cal-food">824</span>
+                      <span class="lbl">Food</span>
+                    </div>
+                    <div class="bar-divider"></div>
+                    <div>
+                      <span class="num text-sm text-green" id="ios-cal-burn">412</span>
+                      <span class="lbl">Burned</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Interactive Mobile Workout Stopwatch -->
+                <div class="ios-stopwatch-card">
+                  <span class="title"><span class="pulse-dot"></span> Live Activity Tracker</span>
+                  <div class="stopwatch-display">
+                    <span class="time" id="ios-stopwatch-time">00:00</span>
+                    <span class="kcal-est" id="ios-stopwatch-kcal">0 kcal</span>
+                  </div>
+                  <div class="stopwatch-controls">
+                    <button class="btn btn-primary btn-xs" id="ios-btn-start-run" onclick="toggleMobileStopwatch('ios')">Start Run</button>
+                    <button class="btn btn-secondary btn-xs" id="ios-btn-log-run" onclick="logMobileRun('ios')" disabled>Save Log</button>
+                  </div>
+                </div>
+
+                <div class="ios-panel-alert mt-1" onclick="switchMobileTab('ios', 'sos')">
+                  <div class="alert-icon-red"><i data-lucide="alert-triangle"></i></div>
+                  <div class="alert-text">
+                    <span class="title">SOS TeleAlarm</span>
+                    <span class="desc">Quick emergency cellular broadcast</span>
+                  </div>
+                  <i data-lucide="chevron-right"></i>
+                </div>
+              </div>
+
+              <!-- Screen: SOS -->
+              <div class="phone-tab-content" id="ios-tab-sos">
+                <div class="sos-screen-layout">
+                  <h2>TeleAlarm SOS Trigger</h2>
+                  <p class="sos-info-text">Pressing the button below begins a 5-second countdown. On completion, GPS coordinates, Medical ID data, and vitals telemetry will be sent to the dispatch centers, doctors, and family contacts.</p>
+                  
+                  <div class="sos-trigger-circle-outer" id="sos-trigger-btn">
+                    <div class="sos-trigger-circle-inner">
+                      <span class="sos-btn-text">SOS</span>
+                    </div>
+                  </div>
+
+                  <div class="sos-countdown-display hidden" id="sos-countdown-container">
+                    <span class="countdown-seconds" id="sos-countdown-seconds">5</span>
+                    <span class="countdown-sub">HOLD TO CANCEL</span>
+                    <button class="btn btn-secondary btn-sm" id="cancel-sos-btn">Cancel Broadcast</button>
+                  </div>
+
+                  <div class="sos-success-display hidden" id="sos-success-container">
+                    <i data-lucide="check-circle" class="huge-icon text-green"></i>
+                    <p class="success-alert-title">SOS Broadcast Dispatched!</p>
+                    <p class="success-details">GPS: 40.7128° N, 74.0060° W<br>Emergency response unit alerted.<br>Family contacts notified.</p>
+                    <button class="btn btn-primary btn-sm mt-1" id="reset-sos-btn">Reset Trigger</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen: Chatbot -->
+              <div class="phone-tab-content" id="ios-tab-chat">
+                <div class="phone-chat-layout">
+                  <div class="chat-header">
+                    <span class="chat-title">AI Virtual Caretaker</span>
+                    <span class="chat-status"><span class="pulse-dot"></span> Active</span>
+                  </div>
+                  
+                  <div class="chat-messages" id="ios-chat-messages">
+                    <div class="chat-bubble bot">Hello! I am your 24/7 Virtual Health Companion. You can check symptoms, request medication details, or ask clinical FAQs. How can I help you today?</div>
+                  </div>
+
+                  <div class="chat-quick-replies">
+                    <button class="quick-reply-pill" onclick="sendQuickReply('ios', 'Check Symptoms')">Symptom Check</button>
+                    <button class="quick-reply-pill" onclick="sendQuickReply('ios', 'Check Inhaler Refill')">Pill Refill</button>
+                    <button class="quick-reply-pill" onclick="sendQuickReply('ios', 'Anxiety Exercises')">Calm Anxiety</button>
+                  </div>
+
+                  <form class="chat-input-bar" id="ios-chat-form" onsubmit="handleMobileChatSubmit(event, 'ios')">
+                    <input type="text" class="chat-input-field" id="ios-chat-input" placeholder="Type or ask..." required>
+                    <button type="submit" class="chat-send-btn"><i data-lucide="send"></i></button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Screen: Pills -->
+              <div class="phone-tab-content" id="ios-tab-pills">
+                <div class="pills-layout">
+                  <div class="pills-header">
+                    <h2>Medicine Log</h2>
+                    <span class="date-today">Monday, Aug 3</span>
+                  </div>
+                  
+                  <div class="pills-list" id="ios-pills-list">
+                    <!-- Dynamic pill list -->
+                    <div class="pill-item">
+                      <div class="pill-meta">
+                        <span class="pill-name">Albuterol Inhaler</span>
+                        <span class="pill-dosage">90 mcg • 2 puffs</span>
+                        <span class="pill-schedule"><i data-lucide="clock"></i> Morning (8:00 AM)</span>
+                      </div>
+                      <button class="btn-check-pill" onclick="togglePillChecked(this)"><i data-lucide="check"></i></button>
+                    </div>
+                    
+                    <div class="pill-item">
+                      <div class="pill-meta">
+                        <span class="pill-name">Multivitamin</span>
+                        <span class="pill-dosage">1 Capsule</span>
+                        <span class="pill-schedule"><i data-lucide="clock"></i> Lunch (1:00 PM)</span>
+                      </div>
+                      <button class="btn-check-pill" onclick="togglePillChecked(this)"><i data-lucide="check"></i></button>
+                    </div>
+                  </div>
+
+                  <form class="add-pill-form" id="ios-add-pill-form" onsubmit="handleMobileAddPill(event, 'ios')">
+                    <input type="text" class="form-input text-sm" id="ios-new-pill-name" placeholder="Pill Name" required>
+                    <div class="form-group-row">
+                      <input type="text" class="form-input text-sm" id="ios-new-pill-dose" placeholder="Dose (e.g. 1 tab)" required>
+                      <button type="submit" class="btn btn-primary btn-sm"><i data-lucide="plus"></i> Add</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Screen: Mood -->
+              <div class="phone-tab-content" id="ios-tab-mood">
+                <div class="mood-layout">
+                  <h2>AI Emotional Index</h2>
+                  <p class="subtitle">Log your mood. The AI will cross-reference your cardiovascular telemetry with emotional output.</p>
+                  
+                  <div class="mood-wheels-container">
+                    <button class="mood-btn" data-mood="Happy" onclick="selectMood(this)">😊<span class="mood-lbl">Happy</span></button>
+                    <button class="mood-btn" data-mood="Calm" onclick="selectMood(this)">😌<span class="mood-lbl">Calm</span></button>
+                    <button class="mood-btn" data-mood="Anxious" onclick="selectMood(this)">😰<span class="mood-lbl">Anxious</span></button>
+                    <button class="mood-btn" data-mood="Fatigued" onclick="selectMood(this)">🥱<span class="mood-lbl">Fatigued</span></button>
+                    <button class="mood-btn" data-mood="Sad" onclick="selectMood(this)">😢<span class="mood-lbl">Sad</span></button>
+                  </div>
+
+                  <div class="mood-journal-wrapper">
+                    <label for="ios-journal">Write a journal entry (AI analysis)</label>
+                    <textarea id="ios-journal" class="form-textarea text-sm" rows="3" placeholder="I feel a bit short of breath today but generally motivated..."></textarea>
+                    <button class="btn btn-primary btn-sm full-width mt-1" onclick="analyzeMood('ios')"><i data-lucide="brain"></i> Compute Emotional Score</button>
+                  </div>
+
+                  <div class="mood-analysis-result hidden" id="ios-mood-result">
+                    <span class="sub-label">Neural Mood Evaluation</span>
+                    <p class="analysis-verdict" id="ios-mood-verdict">Evaluating journal entry...</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen: Cycle -->
+              <div class="phone-tab-content" id="ios-tab-cycle">
+                <div class="cycle-layout">
+                  <h2>Hormonal Track</h2>
+                  
+                  <div class="cycle-radial-card">
+                    <div class="cycle-phase-progress">
+                      <span class="phase-days">14 Days</span>
+                      <span class="phase-label">to Ovulation</span>
+                    </div>
+                    <div class="cycle-status">
+                      <p><strong>Current Phase:</strong> Follicular Phase</p>
+                      <p><strong>Cycle Day:</strong> Day 6 of 28</p>
+                    </div>
+                  </div>
+
+                  <div class="cycle-metrics">
+                    <div class="cycle-metric-box">
+                      <span class="lbl">Fertility Status</span>
+                      <span class="val text-orange">Moderate</span>
+                    </div>
+                    <div class="cycle-metric-box">
+                      <span class="lbl">Hormonal Balance</span>
+                      <span class="val text-green">Optimal</span>
+                    </div>
+                  </div>
+                  
+                  <div class="pcos-monitoring-card mt-1">
+                    <span class="sub-label">PCOS Symptom Tracker</span>
+                    <div class="checkbox-row">
+                      <label><input type="checkbox"> Fatigue</label>
+                      <label><input type="checkbox"> Acne</label>
+                      <label><input type="checkbox"> Cramps</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Phone Tab Navbar -->
+            <div class="phone-navbar">
+              <button class="phone-nav-item active" onclick="switchMobileTab('ios', 'home')" id="ios-btn-home">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+              </button>
+              <button class="phone-nav-item" onclick="switchMobileTab('ios', 'chat')" id="ios-btn-chat">
+                <i data-lucide="message-square"></i>
+                <span>Chat</span>
+              </button>
+              <button class="phone-nav-item" onclick="switchMobileTab('ios', 'pills')" id="ios-btn-pills">
+                <i data-lucide="calendar"></i>
+                <span>Pills</span>
+              </button>
+              <button class="phone-nav-item" onclick="switchMobileTab('ios', 'mood')" id="ios-btn-mood">
+                <i data-lucide="brain"></i>
+                <span>Mood</span>
+              </button>
+              <button class="phone-nav-item" onclick="switchMobileTab('ios', 'cycle')" id="ios-btn-cycle">
+                <i data-lucide="calendar-days"></i>
+                <span>Cycle</span>
+              </button>
+            </div>
+            
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+
+        <!-- ==================== ANDROID DEVICE FRAME ==================== -->
+        <div class="phone-wrapper android-frame">
+          <div class="phone-top-camera"></div>
+          <div class="phone-screen">
+            <!-- Phone Header Bar -->
+            <div class="phone-header">
+              <span class="phone-time">20:34</span>
+              <div class="phone-signals">
+                <i data-lucide="signal"></i>
+                <i data-lucide="wifi"></i>
+                <i data-lucide="battery"></i>
+              </div>
+            </div>
+
+            <!-- Android Screen Content -->
+            <div class="phone-body" id="android-body">
+              
+              <!-- Screen: Home -->
+              <div class="phone-tab-content active" id="android-tab-home">
+                <div class="android-app-hero">
+                  <span class="android-welcome">HealthSphere AI</span>
+                  <div class="android-wellness-score-radial">
+                    <span class="radial-score">92</span>
+                    <span class="radial-lbl">Wellness Score</span>
+                  </div>
+                </div>
+                
+                <div class="android-grid">
+                  <div class="android-vital-mini">
+                    <span class="lbl"><i data-lucide="heart" class="text-red"></i> Pulse</span>
+                    <span class="val" id="android-hr-val">72 BPM</span>
+                  </div>
+                  <div class="android-vital-mini">
+                    <span class="lbl"><i data-lucide="footprints" class="text-green"></i> Steps</span>
+                    <span class="val" id="android-steps-val">8,429</span>
+                  </div>
+                  <div class="android-vital-mini">
+                    <span class="lbl"><i data-lucide="droplet" class="text-blue"></i> Water</span>
+                    <span class="val" id="android-water-val">1,200 mL</span>
+                  </div>
+                  <div class="android-vital-mini">
+                    <span class="lbl"><i data-lucide="moon" class="text-purple"></i> Deep Sleep</span>
+                    <span class="val">2h 15m</span>
+                  </div>
+                </div>
+
+                <!-- MyFitnessPal Calorie Ring inside Android Simulator -->
+                <div class="android-cal-summary-card">
+                  <span class="title">Calorie Balance</span>
+                  <div class="cal-row">
+                    <div>
+                      <span class="num text-sm" id="android-cal-rem">1,588</span>
+                      <span class="lbl">Rem kcal</span>
+                    </div>
+                    <div class="bar-divider"></div>
+                    <div>
+                      <span class="num text-sm text-orange" id="android-cal-food">824</span>
+                      <span class="lbl">Food</span>
+                    </div>
+                    <div class="bar-divider"></div>
+                    <div>
+                      <span class="num text-sm text-green" id="android-cal-burn">412</span>
+                      <span class="lbl">Burned</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Interactive Mobile Workout Stopwatch -->
+                <div class="android-stopwatch-card">
+                  <span class="title"><span class="pulse-dot"></span> Live Activity Tracker</span>
+                  <div class="stopwatch-display">
+                    <span class="time" id="android-stopwatch-time">00:00</span>
+                    <span class="kcal-est" id="android-stopwatch-kcal">0 kcal</span>
+                  </div>
+                  <div class="stopwatch-controls">
+                    <button class="btn btn-primary btn-xs" id="android-btn-start-run" onclick="toggleMobileStopwatch('android')">Start Run</button>
+                    <button class="btn btn-secondary btn-xs" id="android-btn-log-run" onclick="logMobileRun('android')" disabled>Save Log</button>
+                  </div>
+                </div>
+
+                <div class="android-panel-alert mt-1" onclick="switchMobileTab('android', 'sos')">
+                  <div class="alert-icon-red"><i data-lucide="alert-triangle"></i></div>
+                  <div class="alert-text">
+                    <span class="title">SOS TeleAlarm</span>
+                    <span class="desc">Quick emergency cellular broadcast</span>
+                  </div>
+                  <i data-lucide="chevron-right"></i>
+                </div>
+              </div>
+
+              <!-- Screen: SOS -->
+              <div class="phone-tab-content" id="android-tab-sos">
+                <div class="sos-screen-layout">
+                  <h2>TeleAlarm SOS Trigger</h2>
+                  <p class="sos-info-text">Pressing the button below begins a 5-second countdown. On completion, GPS coordinates, Medical ID data, and vitals telemetry will be sent to the dispatch centers, doctors, and family contacts.</p>
+                  
+                  <div class="sos-trigger-circle-outer" id="android-sos-trigger-btn">
+                    <div class="sos-trigger-circle-inner">
+                      <span class="sos-btn-text">SOS</span>
+                    </div>
+                  </div>
+
+                  <div class="sos-countdown-display hidden" id="android-sos-countdown-container">
+                    <span class="countdown-seconds" id="android-sos-countdown-seconds">5</span>
+                    <span class="countdown-sub">HOLD TO CANCEL</span>
+                    <button class="btn btn-secondary btn-sm" id="android-cancel-sos-btn">Cancel Broadcast</button>
+                  </div>
+
+                  <div class="sos-success-display hidden" id="android-sos-success-container">
+                    <i data-lucide="check-circle" class="huge-icon text-green"></i>
+                    <p class="success-alert-title">SOS Broadcast Dispatched!</p>
+                    <p class="success-details">GPS: 40.7128° N, 74.0060° W<br>Emergency response unit alerted.<br>Family contacts notified.</p>
+                    <button class="btn btn-primary btn-sm mt-1" id="android-reset-sos-btn">Reset Trigger</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen: Chatbot -->
+              <div class="phone-tab-content" id="android-tab-chat">
+                <div class="phone-chat-layout">
+                  <div class="chat-header">
+                    <span class="chat-title">AI Virtual Caretaker</span>
+                    <span class="chat-status"><span class="pulse-dot"></span> Active</span>
+                  </div>
+                  
+                  <div class="chat-messages" id="android-chat-messages">
+                    <div class="chat-bubble bot">Hello! I am your 24/7 Virtual Health Companion. You can check symptoms, request medication details, or ask clinical FAQs. How can I help you today?</div>
+                  </div>
+
+                  <div class="chat-quick-replies">
+                    <button class="quick-reply-pill" onclick="sendQuickReply('android', 'Check Symptoms')">Symptom Check</button>
+                    <button class="quick-reply-pill" onclick="sendQuickReply('android', 'Check Inhaler Refill')">Pill Refill</button>
+                    <button class="quick-reply-pill" onclick="sendQuickReply('android', 'Anxiety Exercises')">Calm Anxiety</button>
+                  </div>
+
+                  <form class="chat-input-bar" id="android-chat-form" onsubmit="handleMobileChatSubmit(event, 'android')">
+                    <input type="text" class="chat-input-field" id="android-chat-input" placeholder="Type or ask..." required>
+                    <button type="submit" class="chat-send-btn"><i data-lucide="send"></i></button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Screen: Pills -->
+              <div class="phone-tab-content" id="android-tab-pills">
+                <div class="pills-layout">
+                  <div class="pills-header">
+                    <h2>Medicine Log</h2>
+                    <span class="date-today">Monday, Aug 3</span>
+                  </div>
+                  
+                  <div class="pills-list" id="android-pills-list">
+                    <!-- Dynamic pill list -->
+                    <div class="pill-item">
+                      <div class="pill-meta">
+                        <span class="pill-name">Albuterol Inhaler</span>
+                        <span class="pill-dosage">90 mcg • 2 puffs</span>
+                        <span class="pill-schedule"><i data-lucide="clock"></i> Morning (8:00 AM)</span>
+                      </div>
+                      <button class="btn-check-pill" onclick="togglePillChecked(this)"><i data-lucide="check"></i></button>
+                    </div>
+                  </div>
+
+                  <form class="add-pill-form" id="android-add-pill-form" onsubmit="handleMobileAddPill(event, 'android')">
+                    <input type="text" class="form-input text-sm" id="android-new-pill-name" placeholder="Pill Name" required>
+                    <div class="form-group-row">
+                      <input type="text" class="form-input text-sm" id="android-new-pill-dose" placeholder="Dose (e.g. 1 tab)" required>
+                      <button type="submit" class="btn btn-primary btn-sm"><i data-lucide="plus"></i> Add</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Screen: Mood -->
+              <div class="phone-tab-content" id="android-tab-mood">
+                <div class="mood-layout">
+                  <h2>AI Emotional Index</h2>
+                  <p class="subtitle">Log your mood. The AI will cross-reference your cardiovascular telemetry with emotional output.</p>
+                  
+                  <div class="mood-wheels-container">
+                    <button class="mood-btn" data-mood="Happy" onclick="selectMood(this)">😊<span class="mood-lbl">Happy</span></button>
+                    <button class="mood-btn" data-mood="Calm" onclick="selectMood(this)">😌<span class="mood-lbl">Calm</span></button>
+                    <button class="mood-btn" data-mood="Anxious" onclick="selectMood(this)">😰<span class="mood-lbl">Anxious</span></button>
+                    <button class="mood-btn" data-mood="Fatigued" onclick="selectMood(this)">🥱<span class="mood-lbl">Fatigued</span></button>
+                    <button class="mood-btn" data-mood="Sad" onclick="selectMood(this)">😢<span class="mood-lbl">Sad</span></button>
+                  </div>
+
+                  <div class="mood-journal-wrapper">
+                    <label for="android-journal">Write a journal entry (AI analysis)</label>
+                    <textarea id="android-journal" class="form-textarea text-sm" rows="3" placeholder="I feel a bit short of breath today but generally motivated..."></textarea>
+                    <button class="btn btn-primary btn-sm full-width mt-1" onclick="analyzeMood('android')"><i data-lucide="brain"></i> Compute Emotional Score</button>
+                  </div>
+
+                  <div class="mood-analysis-result hidden" id="android-mood-result">
+                    <span class="sub-label">Neural Mood Evaluation</span>
+                    <p class="analysis-verdict" id="android-mood-verdict">Evaluating journal entry...</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen: Cycle -->
+              <div class="phone-tab-content" id="android-tab-cycle">
+                <div class="cycle-layout">
+                  <h2>Hormonal Track</h2>
+                  
+                  <div class="cycle-radial-card">
+                    <div class="cycle-phase-progress">
+                      <span class="phase-days">14 Days</span>
+                      <span class="phase-label">to Ovulation</span>
+                    </div>
+                    <div class="cycle-status">
+                      <p><strong>Current Phase:</strong> Follicular Phase</p>
+                      <p><strong>Cycle Day:</strong> Day 6 of 28</p>
+                    </div>
+                  </div>
+
+                  <div class="cycle-metrics">
+                    <div class="cycle-metric-box">
+                      <span class="lbl">Fertility Status</span>
+                      <span class="val text-orange">Moderate</span>
+                    </div>
+                    <div class="cycle-metric-box">
+                      <span class="lbl">Hormonal Balance</span>
+                      <span class="val text-green">Optimal</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Phone Tab Navbar -->
+            <div class="phone-navbar">
+              <button class="phone-nav-item active" onclick="switchMobileTab('android', 'home')" id="android-btn-home">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+              </button>
+              <button class="phone-nav-item" onclick="switchMobileTab('android', 'chat')" id="android-btn-chat">
+                <i data-lucide="message-square"></i>
+                <span>Chat</span>
+              </button>
+              <button class="phone-nav-item" onclick="switchMobileTab('android', 'pills')" id="android-btn-pills">
+                <i data-lucide="calendar"></i>
+                <span>Pills</span>
+              </button>
+              <button class="phone-nav-item" onclick="switchMobileTab('android', 'mood')" id="android-btn-mood">
+                <i data-lucide="brain"></i>
+                <span>Mood</span>
+              </button>
+              <button class="phone-nav-item" onclick="switchMobileTab('android', 'cycle')" id="android-btn-cycle">
+                <i data-lucide="calendar-days"></i>
+                <span>Cycle</span>
+              </button>
+            </div>
+            
+            <div class="android-navigation-bar">
+              <div class="back-btn"><i data-lucide="chevron-left"></i></div>
+              <div class="home-btn"></div>
+              <div class="recents-btn"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 6: CODE & TECHNICAL ARCHITECTURE -->
+    <!-- ========================================== -->
+    <section id="view-architecture" class="view-section">
+      <div class="dashboard-header-bar">
+        <div>
+          <span class="dashboard-breadcrumbs">Documentation / Technical Hub</span>
+          <h2 class="dashboard-title">Cloud & AI Architecture Blueprint</h2>
+        </div>
+        <p class="dashboard-subtitle">Explore schemas, server codes, model patterns, and configuration configs representing HealthSphere AI.</p>
+      </div>
+
+      <div class="architecture-layout">
+        <!-- Panel 1: Code Repository Schema & Viewers -->
+        <div class="arch-main-grid">
+          <!-- Sidebar Selector -->
+          <div class="card glass-card architecture-sidebar">
+            <span class="sub-label text-purple" style="margin-bottom: 0.5rem; display: block;">Select File Scope</span>
+            <ul>
+              <li><button class="arch-tab-btn active" data-arch="fastapi">FastAPI Backend (Python)</button></li>
+              <li><button class="arch-tab-btn" data-arch="node">Express Backend (Node.js)</button></li>
+              <li><button class="arch-tab-btn" data-arch="mongodb">Database Schema (MongoDB)</button></li>
+              <li><button class="arch-tab-btn" data-arch="cloud">Cloud Setup (AWS & Firebase)</button></li>
+              <li><button class="arch-tab-btn" data-arch="ai">AI Disease Prediction Model</button></li>
+            </ul>
+          </div>
+
+          <!-- Code Viewer -->
+          <div class="card glass-card code-workbench">
+            <div class="code-header">
+              <span id="code-file-name">main.py (FastAPI App Entry)</span>
+              <button class="btn btn-secondary btn-sm" id="copy-code-btn"><i data-lucide="copy"></i> Copy Code</button>
+            </div>
+            <div class="code-viewport">
+              <pre><code id="code-block" class="language-python">
+# Loading initial content...
+              </code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Interactive API Playground (Swagger Tester) & Folder Structure Tree -->
+        <div class="arch-support-grid">
+          <!-- Scalable Folder Directory Tree -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <h3>Codebase Scalable Directory Structure</h3>
+              <i data-lucide="folder-git-2" class="text-purple"></i>
+            </div>
+            <div class="folder-tree-viewport">
+              <pre class="folder-tree-code">
+healthsphere-ai/
+├── backend-fastapi/        # Core AI inference models and prediction API
+│   ├── app/
+│   │   ├── api/            # API routing v1 (risk estimation endpoints)
+│   │   ├── core/           # Configs, security encryption, HIPAA helper functions
+│   │   ├── models/         # Pydantic schema validation structures
+│   │   └── services/       # XGBoost & SVM prediction services
+│   ├── requirements.txt
+│   └── main.py
+├── backend-node/           # User accounts, socket vitals streaming gateway
+│   ├── controllers/        # Vitals logs, prescription controller gateways
+│   ├── middleware/         # MFA validator, JWT auth checker
+│   ├── models/             # Mongoose schemas for Patient, User records
+│   ├── server.js           # WS Server & Web Server entry
+│   └── package.json
+├── frontend-nextjs/        # Web client portal (Patients, Doctors & Admin panels)
+│   ├── src/
+│   │   ├── components/     # UI glassmorphic reusable components
+│   │   ├── hooks/          # Wearable sync & telemetry hooks
+│   │   └── pages/          # Patient, Doctor console paths
+├── mobile-react-native/    # Android & iOS production cross-platform app
+│   ├── src/
+│   │   ├── screens/        # Dashboard, AI coach chat, Pills, SOS
+│   │   └── services/       # Local background Bluetooth wearable syncer
+└── README.md
+              </pre>
+            </div>
+          </div>
+
+          <!-- REST API Simulator -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <h3>REST API Playground (Swagger Simulator)</h3>
+              <i data-lucide="play" class="text-green"></i>
+            </div>
+            <div class="api-playground-content">
+              <div class="api-endpoints-selectors">
+                <button class="api-endpoint-btn" onclick="executeApiEndpoint('auth')">POST /v1/auth/login</button>
+                <button class="api-endpoint-btn" onclick="executeApiEndpoint('vitals')">GET /v1/patient/vitals</button>
+                <button class="api-endpoint-btn" onclick="executeApiEndpoint('symptoms')">POST /v1/clinical/symptom-check</button>
+                <button class="api-endpoint-btn" onclick="executeApiEndpoint('risk')">POST /v1/predict/disease-risk</button>
+              </div>
+              <div class="api-req-res-box">
+                <span class="sub-label">API Request Url & Payload</span>
+                <pre class="api-req-block" id="api-playground-url">Select an endpoint above</pre>
+                <pre class="api-req-block" id="api-playground-req">{ ... }</pre>
+                
+                <span class="sub-label mt-1">JSON Response Block</span>
+                <pre class="api-res-block" id="api-playground-response">Click execute to see result</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 HealthSphere AI Inc. Built with HIPAA-inspired security controls. End-to-End Encryption enabled.</p>
+      <div class="footer-links">
+        <a href="#" onclick="switchView('architecture')">API Reference</a>
+        <a href="#" onclick="switchView('architecture')">HIPAA Attestation</a>
+        <a href="#" onclick="switchView('architecture')">Cloud Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODAL DIALOGS -->
+  <!-- ========================================== -->
+
+  <!-- Modal 1: Food Tracker & AI Meal Scanner -->
+  <div id="modal-food-tracker" class="modal-overlay hidden">
+    <div class="modal-container glass-card">
+      <div class="modal-header">
+        <h2>Food & Nutrition Tracker</h2>
+        <button class="btn-close-modal" id="btn-close-food">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab-btn active" id="tab-food-search">Search Database</button>
+          <button class="modal-tab-btn" id="tab-food-ai">AI Photo Scanner</button>
+        </div>
+
+        <!-- Search Tab Content -->
+        <div class="modal-tab-panel active" id="panel-food-search">
+          <div class="form-group search-bar-row">
+            <input type="text" id="food-search-input" class="form-input" placeholder="Search foods (e.g. Avocado, Salmon)...">
+            <button class="btn btn-primary" id="btn-search-food"><i data-lucide="search"></i> Search</button>
+          </div>
+          <div class="food-results-list" id="search-results">
+            <!-- Simulated list items -->
+            <div class="food-result-item" onclick="logFoodItem('Avocado', 160, 15, 2, 12)">
+              <span>Avocado (1 Medium)</span>
+              <span class="detail">160 kcal • C: 15g, P: 2g, F: 12g • <span class="text-green">+ Add</span></span>
+            </div>
+            <div class="food-result-item" onclick="logFoodItem('Grilled Chicken Breast', 220, 0, 42, 4)">
+              <span>Grilled Chicken Breast (150g)</span>
+              <span class="detail">220 kcal • C: 0g, P: 42g, F: 4g • <span class="text-green">+ Add</span></span>
+            </div>
+            <div class="food-result-item" onclick="logFoodItem('Cooked Brown Rice', 215, 45, 5, 2)">
+              <span>Cooked Brown Rice (1 Cup)</span>
+              <span class="detail">215 kcal • C: 45g, P: 5g, F: 2g • <span class="text-green">+ Add</span></span>
+            </div>
+          </div>
+          <div class="scanner-simulation">
+            <span class="sub-label">Simulate Barcode Scanner</span>
+            <button class="btn btn-secondary full-width" id="btn-simulate-barcode"><i data-lucide="scan"></i> Scan Barcode Camera</button>
+            <div class="barcode-camera-view hidden" id="barcode-cam">
+              <div class="scanning-red-line"></div>
+              <p>Position barcode within the frame</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Photo Scanner Tab Content -->
+        <div class="modal-tab-panel" id="panel-food-ai">
+          <p class="text-muted text-sm">Upload a photo of your meal. The neural network will segment the plate, estimate portion weights, and calculate macronutrients.</p>
+          <div class="photo-upload-simulator" id="ai-photo-dropzone">
+            <i data-lucide="image" class="upload-icon"></i>
+            <p>Click to select meal image or drag & drop</p>
+            <input type="file" id="food-image-input" style="display: none;" accept="image/*">
+          </div>
+          <div class="ai-scan-running hidden" id="ai-scan-loading">
+            <span class="pulse-dot"></span>
+            <span>AI segmenting and classifying ingredients...</span>
+          </div>
+          <div class="ai-scan-results hidden" id="ai-scan-output">
+            <div class="detected-foods-box">
+              <span class="sub-label text-purple">Detected Plate Contents</span>
+              <ul class="detected-list">
+                <li>Salmon Fillet (120g) - 240 kcal</li>
+                <li>White Rice (1 Cup) - 200 kcal</li>
+                <li>Steamed Broccoli (50g) - 25 kcal</li>
+              </ul>
+              <div class="ai-advice-alert warning">
+                <i data-lucide="lightbulb" class="text-orange"></i>
+                <p><strong>AI Suggestion:</strong> Swapping White Rice for Red Quinoa saves 40 calories and adds 4g of dietary fiber.</p>
+              </div>
+            </div>
+            <button class="btn btn-primary full-width mt-1" id="btn-add-ai-meal">Accept & Log Meal (465 kcal)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Workout Logger -->
+  <div id="modal-workout-logger" class="modal-overlay hidden">
+    <div class="modal-container glass-card">
+      <div class="modal-header">
+        <h2>Workout & Activity Logger</h2>
+        <button class="btn-close-modal" id="btn-close-workout">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="workout-log-form" onsubmit="handleWorkoutSubmit(event)">
+          <div class="form-group">
+            <label for="workout-type">Activity Type</label>
+            <select id="workout-type" class="form-input" required>
+              <option value="Running">Running 🏃</option>
+              <option value="Walking">Walking 👣</option>
+              <option value="Cycling">Cycling 🚴</option>
+              <option value="Swimming">Swimming 🏊</option>
+              <option value="Yoga">Yoga / Meditation 🧘</option>
+              <option value="Gym">Gym Weight Training 🏋️</option>
+              <option value="HIIT">HIIT Circuit Training ⚡</option>
+            </select>
+          </div>
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="workout-duration">Duration (Minutes)</label>
+              <input type="number" id="workout-duration" class="form-input" min="1" max="300" required>
+            </div>
+            <div class="form-group">
+              <label for="workout-calories">Estimated Burn (kcal)</label>
+              <input type="number" id="workout-calories" class="form-input" placeholder="Auto-calculated" readonly>
+            </div>
+          </div>
+          <div class="ai-coach-advice-box">
+            <span class="sub-label"><i data-lucide="sparkles" class="text-purple"></i> AI Personal Coach Recommendation</span>
+            <p id="workout-coach-tip">Select an activity to get custom duration and recovery suggestions.</p>
+          </div>
+          <button type="submit" class="btn btn-primary full-width mt-1"><i data-lucide="check"></i> Save Workout Log</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Breathe Guide Simulator -->
+  <div id="modal-breathe-guide" class="modal-overlay hidden">
+    <div class="modal-container glass-card width-sm">
+      <div class="modal-header">
+        <h2>Box Breathing Routine</h2>
+        <button class="btn-close-modal" id="btn-close-breathe">&times;</button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="text-muted text-sm mb-1">Standard 4-7-8 breathing reduces stress hormones, lowers resting heart rate, and stabilizes cortisol.</p>
+        <div class="breathe-circle-container">
+          <div class="breathe-circle" id="breathe-ball"></div>
+          <div class="breathe-text" id="breathe-instruction">Click Start</div>
+        </div>
+        <div class="breathe-controls">
+          <button class="btn btn-primary" id="btn-start-breathe">Start Session</button>
+          <button class="btn btn-secondary hidden" id="btn-stop-breathe">Stop</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Main Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>

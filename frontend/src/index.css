@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --color-sbi-light: #e0f2fe;
+  --color-sbi: #0054a6;
+  --color-sbi-dark: #003366;
+  --color-sbi-accent: #ff9933;
+  --color-sbi-teal: #0d9488;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(224, 242, 254, 0.3) 0, transparent 50%),
+    radial-gradient(at 50% 0%, rgba(238, 242, 255, 0.3) 0, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(240, 253, 250, 0.3) 0, transparent 50%);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  @apply bg-white/75 backdrop-blur-md border border-white/40 shadow-sm;
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-sm border border-slate-100 shadow-sm rounded-2xl hover:shadow-md transition-all duration-300;
+}
+
+/* Circular Progress Style */
+.circle-progress {
+  transform: rotate(-90deg);
+}
+
+/* Pulsing Agent Node */
+@keyframes agent-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 84, 166, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 8px rgba(0, 84, 166, 0);
+  }
+}
+
+.agent-active {
+  animation: agent-pulse 2s infinite ease-in-out;
+}
+
+/* Fade-in for items */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Custom printing styles for financial report */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
